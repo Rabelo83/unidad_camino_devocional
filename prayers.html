@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oraciones guiadas por la unidad — Guided prayers for unity.">
+  <title>Oraciones | Unidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-lang="es">
+<div class="site-shell">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">U</span>
+        <div>
+          <p class="brand-kicker" data-lang="es">Camino devocional</p>
+          <p class="brand-kicker" data-lang="en">Devotional journey</p>
+          <h1>Unidad</h1>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" data-lang="es">Inicio</a>
+          <a href="index.html" data-lang="en">Home</a>
+          <a href="52-days.html" data-lang="es">52 Días</a>
+          <a href="52-days.html" data-lang="en">52 Days</a>
+          <a href="enemies-remedies.html" data-lang="es">Enemigos y Remedios</a>
+          <a href="enemies-remedies.html" data-lang="en">Enemies &amp; Remedies</a>
+          <a href="prayers.html" data-lang="es">Oraciones</a>
+          <a href="prayers.html" data-lang="en">Prayers</a>
+        </nav>
+        <div class="language-toggle">
+          <button type="button" class="lang-btn active" data-set-language="es">ES</button>
+          <button type="button" class="lang-btn" data-set-language="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="prayers-hero">
+      <div class="container">
+        <p class="section-tag" data-lang="es">🙏 52 días orando por la unidad</p>
+        <p class="section-tag" data-lang="en">🙏 52 days praying for unity</p>
+        <h2 data-lang="es">La oración es el arma más poderosa de la unidad. ✊</h2>
+        <h2 data-lang="en">Prayer is unity's most powerful weapon. ✊</h2>
+        <p data-lang="es">Oraciones guiadas para cada tema — úsalas en privado, en grupo o en el culto.</p>
+        <p data-lang="en">Guided prayers for every theme — use them privately, in groups, or in worship.</p>
+      </div>
+    </section>
+
+    <div class="prayers-content">
+      <div class="container" id="prayers-container">
+        <!-- JS renders prayer sections here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-lang="es">"Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos en armonía." — Salmo 133:1</p>
+      <p data-lang="en">"How good and pleasant it is when God's people live together in unity." — Psalm 133:1</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="days-data.js"></script>
+<script>
+  const PRAYER_THEMES = [
+    {
+      icon: '🕊️',
+      title: { es: 'Unidad y Evangelismo', en: 'Unity and Evangelism' },
+      cards: [
+        {
+          ref: 'Marcos 16:15 / Mark 16:15',
+          title: { es: 'La misión es colectiva', en: 'The Mission Is Collective' },
+          prayer: {
+            es: 'Señor, que nuestras iglesias dejen de competir y empiecen a colaborar. La Gran Comisión fue dada a todo el cuerpo — ayúdanos a correr juntos hacia las almas perdidas de nuestra ciudad.',
+            en: 'Lord, may our churches stop competing and start collaborating. The Great Commission was given to the whole body — help us run together toward the lost souls of our city.'
+          },
+          day: 'p-ev1'
+        },
+        {
+          ref: 'Juan 17:21 / John 17:21',
+          title: { es: 'Para que el mundo crea', en: 'So That the World May Believe' },
+          prayer: {
+            es: 'Padre, que nuestra unidad visible sea un testimonio irrefutable. Que cuando la ciudad nos vea juntos, vea a Cristo. Que la diversidad de nuestros dones alcance a todas las tribus urbanas.',
+            en: 'Father, may our visible unity be an irrefutable testimony. That when the city sees us together, it sees Christ. May the diversity of our gifts reach all the urban tribes.'
+          },
+          day: 'p-ev2'
+        }
+      ]
+    },
+    {
+      icon: '🤝',
+      title: { es: 'Oraciones de Perdón', en: 'Prayers of Forgiveness' },
+      cards: [
+        {
+          ref: 'Génesis 45 / Genesis 45',
+          title: { es: 'Como José perdonó', en: 'As Joseph Forgave' },
+          prayer: {
+            es: 'Señor, dame la gracia de José. Que pueda ver tu mano buena incluso en las traiciones que viví. Dame el valor de perdonar antes de que me pidan perdón.',
+            en: 'Lord, give me the grace of Joseph. May I see your good hand even in the betrayals I\'ve lived. Give me the courage to forgive before forgiveness is asked of me.'
+          },
+          day: 'p-forg1'
+        },
+        {
+          ref: 'Juan 21:15–19 / John 21:15–19',
+          title: { es: 'Restauración sin reproches', en: 'Restoration Without Reproach' },
+          prayer: {
+            es: 'Jesús, restaura a quienes han fallado en nuestra comunidad. No les recuerdes sus caídas — dales una nueva encomienda. Que el que negó pueda volver a pastorear.',
+            en: 'Jesus, restore those who have failed in our community. Do not remind them of their falls — give them a new commission. May the one who denied be able to shepherd again.'
+          },
+          day: 'p-forg2'
+        }
+      ]
+    },
+    {
+      icon: '🎯',
+      title: { es: 'Oraciones de Propósito', en: 'Prayers of Purpose' },
+      cards: [
+        {
+          ref: 'Ester 4:14 / Esther 4:14',
+          title: { es: 'Para esta hora', en: 'For Such a Time' },
+          prayer: {
+            es: 'Padre, que cada iglesia de esta ciudad entienda que fue colocada aquí "para esta hora." Que el propósito nos una más que las diferencias nos separen.',
+            en: 'Father, may each church in this city understand that it was placed here "for such a time." May purpose unite us more than differences separate us.'
+          },
+          day: 'p-purp1'
+        },
+        {
+          ref: 'Nehemías 2:17–18 / Nehemiah 2:17–18',
+          title: { es: 'Edifiquemos juntos', en: 'Let Us Build Together' },
+          prayer: {
+            es: 'Señor del muro y de la ciudad, danos el espíritu de Nehemías. Que cada pastor diga "edifiquemos" y cada congregación responda "levantémonos y edifiquemos."',
+            en: 'Lord of the wall and the city, give us the spirit of Nehemiah. May each pastor say "let us build" and each congregation respond "let us rise and build."'
+          },
+          day: 'p-purp2'
+        }
+      ]
+    },
+    {
+      icon: '🙌',
+      title: { es: 'Oraciones de Generosidad', en: 'Prayers of Generosity' },
+      cards: [
+        {
+          ref: 'Hechos 4:32–35 / Acts 4:32–35',
+          title: { es: 'Un solo corazón y alma', en: 'One Heart and Soul' },
+          prayer: {
+            es: 'Señor, que lo que una iglesia no puede cubrir, otra lo supla. Que la generosidad cruce las fronteras de nuestras denominaciones y que ningún necesitado quede sin respuesta.',
+            en: 'Lord, may what one church cannot cover, another supply. May generosity cross our denominational borders and may no one in need be left without a response.'
+          },
+          day: 'p-gen1'
+        },
+        {
+          ref: '2 Corintios 8:1–4 / 2 Corinthians 8:1–4',
+          title: { es: 'La gracia de dar', en: 'The Grace of Giving' },
+          prayer: {
+            es: 'Padre, que demos no por obligación sino por la gracia que has derramado en nosotros. Que nuestra generosidad sea el termómetro de nuestra unidad.',
+            en: 'Father, may we give not out of obligation but out of the grace you have poured into us. May our generosity be the thermometer of our unity.'
+          },
+          day: 'p-gen2'
+        }
+      ]
+    },
+    {
+      icon: '🙏',
+      title: { es: 'Oraciones de Intercesión', en: 'Prayers of Intercession' },
+      cards: [
+        {
+          ref: 'Hechos 1:14 / Acts 1:14',
+          title: { es: 'Unánimes en oración', en: 'Unanimous in Prayer' },
+          prayer: {
+            es: 'Espíritu Santo, que el fuego de Pentecostés caiga de nuevo sobre una iglesia unida en oración. Que el aposento alto de nuestra ciudad se llene de pastores y creyentes de rodillas.',
+            en: 'Holy Spirit, may the fire of Pentecost fall again upon a church united in prayer. May the upper room of our city fill with pastors and believers on their knees.'
+          },
+          day: 'p-int1'
+        },
+        {
+          ref: 'Hechos 12:5 / Acts 12:5',
+          title: { es: 'Oración que abre cárceles', en: 'Prayer That Opens Prisons' },
+          prayer: {
+            es: 'Señor, que oremos con la misma intensidad por nuestros hermanos que están en crisis como lo hizo la iglesia por Pedro. Que nuestra oración corporativa sea una fuerza sobrenatural.',
+            en: 'Lord, may we pray with the same intensity for our brothers and sisters in crisis as the church did for Peter. May our corporate prayer be a supernatural force.'
+          },
+          day: 'p-int2'
+        }
+      ]
+    },
+    {
+      icon: '📖',
+      title: { es: 'Oraciones Guiadas — Días 44 al 52', en: 'Guided Prayers — Days 44 to 52' },
+      guidedDays: [44,45,46,47,48,49,50,51,52]
+    }
+  ];
+
+  function buildPrayers() {
+    const container = document.getElementById('prayers-container');
+    if (!container) return;
+    let html = '';
+
+    PRAYER_THEMES.forEach(theme => {
+      html += `<div class="prayer-theme-section">
+        <div class="prayer-theme-header">
+          <span class="prayer-theme-icon">${theme.icon}</span>
+          <h3 data-lang="es">${theme.title.es}</h3>
+          <h3 data-lang="en">${theme.title.en}</h3>
+        </div>
+        <div class="prayer-cards">`;
+
+      if (theme.cards) {
+        theme.cards.forEach(c => {
+          html += `<div class="prayer-card">
+            <p class="prayer-card-ref">${c.ref}</p>
+            <h5 data-lang="es">${c.title.es}</h5>
+            <h5 data-lang="en">${c.title.en}</h5>
+            <div class="prayer-text" data-lang="es">${c.prayer.es}</div>
+            <div class="prayer-text" data-lang="en">${c.prayer.en}</div>
+            <p class="notes-label" data-lang="es">📝 Mis notas</p>
+            <p class="notes-label" data-lang="en">📝 My notes</p>
+            <textarea class="notes-area" data-day="${c.day}" placeholder="Escribe aquí..."></textarea>
+          </div>`;
+        });
+      }
+
+      if (theme.guidedDays) {
+        theme.guidedDays.forEach(n => {
+          const d = DAYS[n];
+          if (!d || !d.prayer) return;
+          html += `<div class="prayer-card">
+            <p class="prayer-card-ref">Día ${n} — ${d.ref}</p>
+            <h5 data-lang="es">${d.title.es}</h5>
+            <h5 data-lang="en">${d.title.en}</h5>
+            <div class="prayer-text" data-lang="es">${d.prayer.es}</div>
+            <div class="prayer-text" data-lang="en">${d.prayer.en}</div>
+            <p class="notes-label" data-lang="es">📝 Mis notas</p>
+            <p class="notes-label" data-lang="en">📝 My notes</p>
+            <textarea class="notes-area" data-day="prayer-${n}" placeholder="Escribe aquí..."></textarea>
+          </div>`;
+        });
+      }
+
+      html += `</div></div>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  document.addEventListener('DOMContentLoaded', buildPrayers);
+</script>
+<script src="script.js"></script>
+</body>
+</html>

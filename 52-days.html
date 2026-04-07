@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="52 días de devoción sobre la unidad bíblica — 52 days of devotion on biblical unity.">
+  <title>52 Días de Unidad | Unidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-lang="es">
+<div class="site-shell">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">U</span>
+        <div>
+          <p class="brand-kicker" data-lang="es">Camino devocional</p>
+          <p class="brand-kicker" data-lang="en">Devotional journey</p>
+          <h1>Unidad</h1>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" data-lang="es">Inicio</a>
+          <a href="index.html" data-lang="en">Home</a>
+          <a href="52-days.html" data-lang="es">52 Días</a>
+          <a href="52-days.html" data-lang="en">52 Days</a>
+          <a href="enemies-remedies.html" data-lang="es">Enemigos y Remedios</a>
+          <a href="enemies-remedies.html" data-lang="en">Enemies &amp; Remedies</a>
+          <a href="prayers.html" data-lang="es">Oraciones</a>
+          <a href="prayers.html" data-lang="en">Prayers</a>
+        </nav>
+        <div class="language-toggle" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-set-language="es">ES</button>
+          <button type="button" class="lang-btn" data-set-language="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="days-hero">
+      <div class="container">
+        <p class="section-tag" data-lang="es">⚔️ Una batalla por la unidad</p>
+        <p class="section-tag" data-lang="en">⚔️ A battle for unity</p>
+        <h2 data-lang="es">52 Días de Unidad 🔥</h2>
+        <h2 data-lang="en">52 Days of Unity 🔥</h2>
+        <p data-lang="es">Cada día, una historia bíblica. Cada historia, una razón para seguir unidos.</p>
+        <p data-lang="en">Each day, a Bible story. Each story, a reason to stay united.</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <p class="progress-label">
+          <span data-lang="es">0 de 52 días completados</span>
+          <span data-lang="en">0 of 52 days completed</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- STICKY PROGRESS STRIP -->
+    <div class="sticky-strip">
+      <div class="container sticky-strip-inner">
+        <span class="sticky-count" id="sticky-count">0 / 52 ✓</span>
+        <div class="sticky-bar-wrap">
+          <div class="sticky-bar-fill" id="sticky-bar-fill"></div>
+        </div>
+        <div class="sticky-pills" id="sticky-pills"></div>
+      </div>
+    </div>
+
+    <!-- DAYS (rendered by JS) -->
+    <div class="days-content">
+      <div class="container" id="days-container"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-lang="es">"Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos en armonía." — Salmo 133:1</p>
+      <p data-lang="en">"How good and pleasant it is when God's people live together in unity." — Psalm 133:1</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="days-data.js"></script>
+<script>
+  function buildDays() {
+    const container = document.getElementById('days-container');
+    const pillsEl   = document.getElementById('sticky-pills');
+    if (!container) return;
+
+    let html = '', pillsHtml = '';
+
+    SECTIONS.forEach(section => {
+      const sectionId = 'section-' + section.id;
+
+      html += `<div class="accordion-section" id="${sectionId}">
+        <div class="accordion-header">
+          <span class="accordion-icon">${section.icon}</span>
+          <span class="accordion-label">
+            <span data-lang="es">${section.label.es}</span>
+            <span data-lang="en">${section.label.en}</span>
+          </span>
+          <span class="accordion-count" id="count-${sectionId}">0 / ${section.days.length}</span>
+          <i class="fas fa-chevron-down accordion-arrow"></i>
+        </div>
+        <div class="accordion-body"><div class="day-cards">`;
+
+      section.days.forEach(n => {
+        const d = DAYS[n];
+        if (!d) return;
+        const isGuided = section.id === 'guided';
+
+        html += `<article class="day-card" data-day="${n}">
+          <div class="day-card-header">
+            <span class="day-badge">Día ${n} / Day ${n}</span>
+            <button class="day-complete-btn" title="Marcar completado / Mark complete">
+              <i class="fas fa-check"></i>
+            </button>
+          </div>
+          <p class="day-ref">${d.ref}</p>
+          <h4 class="day-title" data-lang="es">${d.title.es}</h4>
+          <h4 class="day-title" data-lang="en">${d.title.en}</h4>`;
+
+        if (!isGuided && d.text) {
+          html += `<p class="day-text" data-lang="es">${d.text.es}</p>
+          <p class="day-text" data-lang="en">${d.text.en}</p>`;
+        }
+
+        if (isGuided && d.prayer) {
+          html += `<div class="prayer-block">
+            <strong data-lang="es">🙏 Oración</strong>
+            <strong data-lang="en">🙏 Prayer</strong>
+            <p data-lang="es">${d.prayer.es}</p>
+            <p data-lang="en">${d.prayer.en}</p>
+          </div>`;
+        }
+
+        html += `<p class="notes-label" data-lang="es">📝 Mis notas</p>
+          <p class="notes-label" data-lang="en">📝 My notes</p>
+          <textarea class="notes-area" data-day="${n}" placeholder="Escribe tus reflexiones aquí..."></textarea>
+        </article>`;
+      });
+
+      html += `</div></div></div>`;
+      pillsHtml += `<a class="sticky-pill" href="#${sectionId}">${section.icon} <span data-lang="es">${section.label.es}</span><span data-lang="en">${section.label.en}</span></a>`;
+    });
+
+    container.innerHTML = html;
+    if (pillsEl) pillsEl.innerHTML = pillsHtml;
+  }
+
+  function initAccordion() {
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.closest('.accordion-section').classList.toggle('open');
+      });
+    });
+    const allSections = document.querySelectorAll('.accordion-section');
+    let opened = false;
+    allSections.forEach(sec => {
+      if (opened) return;
+      if (sec.querySelector('.day-card:not(.completed)')) {
+        sec.classList.add('open');
+        opened = true;
+      }
+    });
+    if (!opened && allSections.length) allSections[0].classList.add('open');
+  }
+
+  function initPillScroll() {
+    document.querySelectorAll('.sticky-pill').forEach(pill => {
+      pill.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(pill.getAttribute('href'));
+        if (!target) return;
+        if (!target.classList.contains('open')) target.classList.add('open');
+        const top = target.getBoundingClientRect().top + window.scrollY - 140;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    buildDays();
+    initPillScroll();
+    document.dispatchEvent(new Event('unidad:days-rendered'));
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
